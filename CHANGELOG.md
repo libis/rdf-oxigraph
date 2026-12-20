@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.3] - unreleased
+
+### Added
+- Large Turtle / N-Triples files with flat memory (`bulk.rs`), for Solis imports:
+  `RDF::Oxigraph.bulk_prepare(paths, dir, options)` reads files (gzipped or not),
+  sorts them by subject on disk without duplicates, cuts them into batches of whole
+  subjects and joins every link to the types of the record it points to.
+  `RDF::Oxigraph::BulkShapes` parses SHACL shapes once and checks such a batch
+  (`#check`) or N-Triples in one piece (`#check_all`), giving the findings only.
+
 ## [0.0.2] - 2026-11-22
 
 ### Changed

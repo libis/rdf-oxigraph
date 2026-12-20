@@ -15,6 +15,8 @@
 //!   - SELECT:             `["solutions", ["v1","v2",...], [[term|nil, ...], ...]]`
 //!   - CONSTRUCT/DESCRIBE: `["graph", [[s,p,o], ...]]`
 
+mod bulk;
+
 use magnus::{
     function, method, prelude::*, value::ReprValue, Error, RArray, RHash, Ruby, TryConvert, Value,
 };
@@ -422,6 +424,13 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
 
     // SHACL validation (data, data_format, shapes, shapes_format) -> report Hash.
     oxigraph.define_singleton_method("shacl_validate", function!(shacl_validate, 4))?;
+
+    // Large files, read and checked with flat memory (bulk.rs).
+    oxigraph.define_singleton_method("bulk_prepare", function!(bulk::bulk_prepare, 3))?;
+    let shapes = oxigraph.define_class("BulkShapes", ruby.class_object())?;
+    shapes.define_singleton_method("new", function!(bulk::BulkShapes::new, 2))?;
+    shapes.define_method("check", method!(bulk::BulkShapes::check, 3))?;
+    shapes.define_method("check_all", method!(bulk::BulkShapes::check_all, 1))?;
 
     let store = oxigraph.define_class("Store", ruby.class_object())?;
     store.define_singleton_method("new", function!(Store::new, 0))?;

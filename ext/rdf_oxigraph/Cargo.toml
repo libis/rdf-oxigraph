@@ -1,6 +1,6 @@
 [package]
 name = "rdf_oxigraph"
-version = "0.0.2"
+version = "0.0.3"
 edition = "2021"
 publish = false
 
@@ -24,3 +24,8 @@ oxigraph = { version = "0.5.13", default-features = false }
 # we cross the boundary only with serialized strings.
 shacl = "0.3.39"
 rudof_rdf = "0.3.39"
+
+# Large files (bulk.rs): gzipped input (pure Rust, no C), byte search, sorting.
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+memchr = "2"
+rayon = "1"
