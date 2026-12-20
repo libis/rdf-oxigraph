@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.0.3] - unreleased
+## [0.0.3] - 2026-12-20
 
 ### Added
 - Large Turtle / N-Triples files with flat memory (`bulk.rs`), for Solis imports:
